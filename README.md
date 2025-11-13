@@ -32,12 +32,34 @@ useState() es el Hook fundamental para que los componentes funcionales puedan ge
 
 - useContext()
 
-oaefioisdgf
+useContext permite a un componente consumir datos de un Contexto de React sin la necesidad de pasar *props* a través de niveles intermedios de componentes (*prop drilling*).
+
+**Creación/Definición:** Se llama así: const valor = useContext(MiContexto);
+
+**Pre-requisito:** El Contexto debe haber sido creado con React.createContext() y su valor debe ser provisto por un <MiContexto.Provider> en un componente padre.
+
+**Devuelve:** Devuelve el **valor actual** que se haya pasado al value del <MiContexto.Provider> más cercano en el árbol.
+
+**Uso:** Con este Hook, cualquier componente anidado puede acceder directamente a los datos globales (como el tema, la configuración de idioma o el usuario autenticado).
+
+**Argumento:** Recibe directamente el objeto **Contexto** que se creó inicialmente.
 
 - useEffect()
 
-szkidgiol
+useEffect se utiliza para ejecutar código con "efectos secundarios" (interacciones con el mundo exterior: APIs, suscripciones, modificación del DOM) **después** de que el componente se ha renderizado.
+
+**Creación/Definición:** Se llama con una función y un array opcional de dependencias: useEffect(funcionEfecto, arrayDependencias);
+
+**Primer Argumento (funcionEfecto):** Es la lógica del efecto. Opcionalmente, puede devolver una función de **limpieza** (*cleanup*) que se ejecuta antes de la próxima ejecución del efecto o cuando el componente se desmonta.
+
+**Segundo Argumento (arrayDependencias):** Controla la ejecución del efecto:
+
+    Sin array: Se ejecuta después de cada renderizado.
+
+    Array vacío ([]): Se ejecuta solo una vez, después del montaje inicial.
+    
+    Array con valores ([propA, estadoB]): Se ejecuta solo cuando cualquiera de esos valores cambia.
 
 ## ¿Cómo usar mi demo?
 
-B
+A
