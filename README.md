@@ -60,6 +60,30 @@ useEffect se utiliza para ejecutar código con "efectos secundarios" (interaccio
     
     Array con valores ([propA, estadoB]): Se ejecuta solo cuando cualquiera de esos valores cambia.
 
+4. ¿Qué ventajas e inconvenientes presenta frente al lifting state up?
+
+- Ventajas de los Hooks frente al lifting state up
+
+    * Evitan el prop drilling: Con useContext, puedes compartir estado entre componentes sin tener que pasar props por múltiples niveles.
+
+    * Mejor modularidad: useState y useEffect permiten encapsular lógica dentro de componentes funcionales, lo que facilita la reutilización y el mantenimiento.
+
+    * Mayor legibilidad: Los Hooks permiten separar la lógica de efectos secundarios (useEffect) del renderizado, haciendo el código más claro.
+
+    * Componentes más independientes: Cada componente puede gestionar su propio estado con useState, sin depender de un componente padre que lo eleve.
+
+    * Facilitan la composición: Puedes crear custom hooks para reutilizar lógica compleja entre componentes sin duplicar código.
+
+- Inconvenientes frente al lifting state up
+
+    * Mayor dificultad para depurar: Cuando se usan muchos Hooks y contextos, puede ser difícil rastrear el flujo de datos y entender qué componente actualiza qué estado.
+
+    * Rendimiento: useContext puede provocar renders innecesarios si no se optimiza correctamente, mientras que el lifting state up puede ser más predecible en ese sentido.
+
+    * Desorganización: Si se abusa de useEffect para manejar lógica que debería estar en otro lugar (como en Redux o en un custom hook), el componente puede volverse difícil de mantener.
+
+    * No siempre es la mejor opción: En aplicaciones pequeñas o con pocos niveles de componentes, el lifting state up puede ser más simple y directo.
+
 ## ¿Cómo usar mi demo?
 
-A
+Esta aplicación utiliza useContext para compartir el estado del contador entre componentes sin necesidad de pasarlo como prop. Esto permite una estructura más limpia y escalable, especialmente útil cuando varios componentes necesitan acceder o modificar el mismo dato.
